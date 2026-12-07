@@ -45,7 +45,8 @@ The supplied sketch currently sends human-readable serial logs. Live dashboard r
 
 - **Demo** — Open the public link. The page starts with simulated readings, so the hardware is optional for a walkthrough.
 - **Local** — Open [`index.html`](index.html) in a browser, or open the project folder in VS Code and preview the HTML file.
-- **ESP32 USB** — Use Chrome or Edge, connect the ESP32 with a USB data cable, and close any serial monitor using the same port. Click **Connect device (USB)** and select the board’s port. The firmware needs to send one JSON object per line at 115200 baud. The dashboard’s **Settings** section shows the expected format. When connected, the dashboard switches to **Live · USB**.
+- **ESP32 Serial Monitor** — Connect the ESP32 with a USB data cable and run the supplied sketch. Open Arduino Serial Monitor at 115200 baud to show the sensor readings and on-device alert messages.
+- **Live browser readings** — This mode requires firmware that sends one JSON object per line at 115200 baud. The dashboard’s **Settings** tab shows the expected fields. With compatible firmware, close Serial Monitor, open the dashboard in Chrome or Edge, click **Connect device (USB)**, and select the ESP32 port.
 
 ## How it works
 
