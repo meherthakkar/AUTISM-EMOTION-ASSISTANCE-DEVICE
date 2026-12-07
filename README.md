@@ -9,15 +9,37 @@ A college assistive technology project that brings heart rate, movement, sound l
 | Part | Role |
 | --- | --- |
 | STM32 Black Pill | Main microcontroller board used in the project prototype. |
-| ESP32 development board | Board used for the dashboard readings and an alternative for sending sensor data over USB serial. |
+| ESP32 development board | Board used for the sensor readings and the documented USB serial firmware. |
 | Heart-rate sensor | Provides pulse readings. |
-| Motion sensor | Provides movement readings. |
+| Movement | Shown in the dashboard demo. |
 | Sound sensor | Provides a sound-level reading. |
 | Light sensor | Provides ambient-light readings. |
 | USB data cable | Connects the ESP32 to the laptop for serial communication. |
 | Laptop with desktop Chrome or Edge | Displays the dashboard and connects to the serial port. |
 
-The exact board variants, sensor module numbers, wiring, and other build accessories are pending confirmation. The location panel is schematic. It can display coordinates when the connected firmware supplies them.
+The dashboard location panel is schematic and can display coordinates when compatible firmware supplies them.
+
+## ESP32 DevKit V1 wiring
+
+The STM32 Black Pill is the main project board. This pinout applies to the ESP32 version. The STM32 pinout and firmware are pending documentation.
+
+| Module or accessory | ESP32 connection |
+| --- | --- |
+| MAX30102 pulse sensor | SDA → GPIO 21, SCL → GPIO 22, GND → GND. Check whether the breakout supports 3.3 V on VIN. |
+| MAX4466 microphone module | OUT → GPIO 34, GND → GND. Check whether the breakout supports 3.3 V on VCC. |
+| Digital LDR module | DO → GPIO 35, VCC → 3.3 V, GND → GND. |
+| GSR module | OUT → GPIO 32, GND → GND. Power as specified by the module and limit its output to 3.3 V at the ESP32 pin. |
+| SOS push button | GPIO 25 to GND. The sketch enables the internal pull-up. |
+| LED and 220 Ω resistor | GPIO 27 through 220 Ω to the anode, cathode to GND. |
+| 5 V buzzer, 2N2222 and 1 kΩ resistor | GPIO 26 through 1 kΩ to base, emitter to GND, collector to buzzer negative, buzzer positive to regulated 5 V. Tie the supply ground to ESP32 GND. |
+
+Check the transistor datasheet for its pin order. For a magnetic buzzer, fit a flyback diode across the buzzer with the cathode at +5 V and the anode at the collector. ESP32 GPIO signals must stay within 3.3 V logic levels.
+
+## ESP32 firmware
+
+The [ESP32 Arduino sketch](ESP32_Assistance_Device.ino) uses the ESP32 Arduino board package and the SparkFun MAX3010x library for the MAX30102 and heart-rate helper. Save the sketch in a folder named `ESP32_Assistance_Device` before opening it in the Arduino IDE. Select the board and USB port, upload the sketch, and open Serial Monitor at 115200 baud. The sketch prints pulse, sound variation, digital light status, and GSR readings. It also controls the LED and buzzer for on-device warnings and manual SOS.
+
+The supplied sketch currently sends human-readable serial logs. Live dashboard readings require firmware that sends one JSON object per line in the format shown under **Settings**. This sketch also has no movement sensor or GPS input. The public dashboard can still be demonstrated using its simulated readings.
 
 ## Run the dashboard
 
@@ -33,4 +55,4 @@ The dashboard uses plain HTML, CSS, and JavaScript in a single file. GitHub Page
 
 ## Project status
 
-The hosted demo has been verified. Live sensor testing, board-specific build instructions, and firmware source are pending documentation.
+The hosted demo has been verified. ESP32 wiring and source are documented above. Physical hardware testing, dashboard JSON integration, and STM32 build details are pending verification.
