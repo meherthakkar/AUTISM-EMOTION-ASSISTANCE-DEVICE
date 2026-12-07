@@ -21,6 +21,8 @@ The dashboard location panel is schematic and can display coordinates when compa
 
 ## ESP32 DevKit V1 wiring
 
+[ESP32 DevKit V1 board pinout by Renzo Mischianti](https://mischianti.org/doit-esp32-dev-kit-v1-high-resolution-pinout-and-specs/). Use the diagram to locate the board pins, then follow the project-specific connections below.
+
 The STM32 Black Pill is the main project board. This pinout applies to the ESP32 version. The STM32 pinout and firmware are pending documentation.
 
 | Module or accessory | ESP32 connection |
